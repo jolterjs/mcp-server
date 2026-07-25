@@ -1,0 +1,28 @@
+name: Documentation update
+description: Request a documentation update or report missing docs content
+labels: [documentation]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What documentation page or content needs updating?
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What is wrong, missing, or outdated?
+    validations:
+      required: true
+
+  - type: input
+    id: page-slug
+    attributes:
+      label: Documentation Page Slug
+      description: The affected doc slug if applicable (e.g. `quickstart`, `reference/commands`).
+      placeholder: "automation/mcp-server"
+    validations:
+      required: false

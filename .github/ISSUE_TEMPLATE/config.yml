@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Jolter Documentation
+    url: https://jolter.dev/docs
+    about: Read the full Jolter documentation.
+  - name: Security Vulnerabilities
+    url: https://github.com/jolterjs/mcp-server/blob/main/SECURITY.md
+    about: Report security issues privately via security@jolter.dev.
