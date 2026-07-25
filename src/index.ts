@@ -23,7 +23,8 @@ const JOLTER_DOCS: Record<string, DocItem> = {
   index: {
     title: "Welcome to Jolter",
     group: "Start here",
-    description: "Overview of Jolter - Fast, reliable JavaScript runtime and toolchain management.",
+    description:
+      "Overview of Jolter - Fast, reliable JavaScript runtime and toolchain management.",
     content: `# Welcome to Jolter
 
 Jolter is a fast, reliable JavaScript runtime and toolchain manager for local development and CI. It allows developers and teams to pin Node.js, Bun, Deno, pnpm, yarn, and custom WASM plugins per project.
@@ -122,7 +123,8 @@ Jolter supports multi-runtime projects. You can pin Node.js, Bun, and Deno in th
   "guides/tools": {
     title: "Managing Tools",
     group: "Guides",
-    description: "Manage package managers (pnpm, yarn, npm) and native binaries.",
+    description:
+      "Manage package managers (pnpm, yarn, npm) and native binaries.",
     content: `# Managing Tools
 
 Jolter manages package managers and CLI tools. Supported tools include \`pnpm\`, \`yarn\`, \`npm\`, \`corepack\`, and \`cargo-binstall\`.
@@ -465,7 +467,8 @@ Sign binaries with Apple Developer ID and Windows Authenticode certificates.
 
 const JOLTER_INFO = {
   name: "Jolter",
-  description: "Fast, reliable JavaScript runtime and toolchain manager for local development and CI.",
+  description:
+    "Fast, reliable JavaScript runtime and toolchain manager for local development and CI.",
   version: "1.0.0",
   totalPages: Object.keys(JOLTER_DOCS).length,
   supportedRuntimes: ["Node.js", "Bun", "Deno"],
@@ -486,7 +489,7 @@ const server = new Server(
       resources: {},
       prompts: {},
     },
-  }
+  },
 );
 
 // 1. List Available Tools
@@ -495,13 +498,15 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
     tools: [
       {
         name: "search_docs",
-        description: "Search across all 40+ pages of Jolter documentation by keyword or topic.",
+        description:
+          "Search across all 40+ pages of Jolter documentation by keyword or topic.",
         inputSchema: {
           type: "object",
           properties: {
             query: {
               type: "string",
-              description: "Search query or keyword (e.g. 'github actions', 'monorepo', 'schema', 'plugins').",
+              description:
+                "Search query or keyword (e.g. 'github actions', 'monorepo', 'schema', 'plugins').",
             },
           },
           required: ["query"],
@@ -509,13 +514,15 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
       },
       {
         name: "get_doc",
-        description: "Retrieve full Markdown content of any Jolter documentation page by slug.",
+        description:
+          "Retrieve full Markdown content of any Jolter documentation page by slug.",
         inputSchema: {
           type: "object",
           properties: {
             slug: {
               type: "string",
-              description: "Doc page slug (e.g. 'quickstart', 'installation', 'reference/configuration', 'automation/mcp-server').",
+              description:
+                "Doc page slug (e.g. 'quickstart', 'installation', 'reference/configuration', 'automation/mcp-server').",
             },
           },
           required: ["slug"],
@@ -523,7 +530,8 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
       },
       {
         name: "list_all_pages",
-        description: "List all 40+ Jolter documentation pages grouped by section.",
+        description:
+          "List all 40+ Jolter documentation pages grouped by section.",
         inputSchema: {
           type: "object",
           properties: {},
@@ -531,7 +539,8 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
       },
       {
         name: "get_jolter_info",
-        description: "Get general information about Jolter, runtimes, supported tools, and config schemas.",
+        description:
+          "Get general information about Jolter, runtimes, supported tools, and config schemas.",
         inputSchema: {
           type: "object",
           properties: {},
@@ -553,13 +562,15 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
       },
       {
         name: "fetch_llms_txt",
-        description: "Retrieve the official /llms.txt AI documentation index or /llms-full.txt bundle.",
+        description:
+          "Retrieve the official /llms.txt AI documentation index or /llms-full.txt bundle.",
         inputSchema: {
           type: "object",
           properties: {
             fullBundle: {
               type: "boolean",
-              description: "If true, returns the complete concatenated /llms-full.txt bundle.",
+              description:
+                "If true, returns the complete concatenated /llms-full.txt bundle.",
             },
           },
         },
@@ -575,11 +586,12 @@ server.setRequestHandler(CallToolRequestSchema, async (request: any) => {
   if (name === "search_docs") {
     const query = String(args?.query || "").toLowerCase();
     const results = Object.entries(JOLTER_DOCS)
-      .filter(([slug, doc]) =>
-        slug.toLowerCase().includes(query) ||
-        doc.title.toLowerCase().includes(query) ||
-        doc.description.toLowerCase().includes(query) ||
-        doc.content.toLowerCase().includes(query)
+      .filter(
+        ([slug, doc]) =>
+          slug.toLowerCase().includes(query) ||
+          doc.title.toLowerCase().includes(query) ||
+          doc.description.toLowerCase().includes(query) ||
+          doc.content.toLowerCase().includes(query),
       )
       .map(([slug, doc]) => ({
         slug,
@@ -600,7 +612,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request: any) => {
               results,
             },
             null,
-            2
+            2,
           ),
         },
       ],
@@ -608,7 +620,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request: any) => {
   }
 
   if (name === "get_doc") {
-    const rawSlug = String(args?.slug || "quickstart").toLowerCase().replace(/^\/docs\//, "");
+    const rawSlug = String(args?.slug || "quickstart")
+      .toLowerCase()
+      .replace(/^\/docs\//, "");
     const slug = rawSlug === "" ? "index" : rawSlug;
 
     // Try local database first
@@ -617,7 +631,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request: any) => {
     // Fallback: fetch from live API if slug is not matched locally
     if (!doc) {
       try {
-        const res = await fetch(`https://jolter.dev/api/docs/raw?slug=${encodeURIComponent(slug)}`);
+        const res = await fetch(
+          `https://jolter.dev/api/docs/raw?slug=${encodeURIComponent(slug)}`,
+        );
         if (res.ok) {
           const text = await res.text();
           return {
@@ -655,7 +671,10 @@ server.setRequestHandler(CallToolRequestSchema, async (request: any) => {
   }
 
   if (name === "list_all_pages") {
-    const grouped: Record<string, Array<{ slug: string; title: string; description: string }>> = {};
+    const grouped: Record<
+      string,
+      Array<{ slug: string; title: string; description: string }>
+    > = {};
 
     for (const [slug, doc] of Object.entries(JOLTER_DOCS)) {
       if (!grouped[doc.group]) {
@@ -672,7 +691,11 @@ server.setRequestHandler(CallToolRequestSchema, async (request: any) => {
       content: [
         {
           type: "text",
-          text: JSON.stringify({ totalPages: Object.keys(JOLTER_DOCS).length, sections: grouped }, null, 2),
+          text: JSON.stringify(
+            { totalPages: Object.keys(JOLTER_DOCS).length, sections: grouped },
+            null,
+            2,
+          ),
         },
       ],
     };
@@ -703,8 +726,12 @@ server.setRequestHandler(CallToolRequestSchema, async (request: any) => {
         configuredTools: Object.keys(tools),
         configuredPlugins: plugins,
         recommendations: [
-          !hasSchema ? "Add '$schema': 'https://schemas.jolter.dev/v1/schema.json' for IDE autocompletion." : null,
-          Object.keys(tools).length === 0 ? "No tools defined. Pin versions like 'node': '22.12.0'." : null,
+          !hasSchema
+            ? "Add '$schema': 'https://schemas.jolter.dev/v1/schema.json' for IDE autocompletion."
+            : null,
+          Object.keys(tools).length === 0
+            ? "No tools defined. Pin versions like 'node': '22.12.0'."
+            : null,
         ].filter(Boolean),
       };
 
@@ -731,7 +758,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request: any) => {
 
   if (name === "fetch_llms_txt") {
     const isFull = Boolean(args?.fullBundle);
-    const endpoint = isFull ? "https://jolter.dev/llms-full.txt" : "https://jolter.dev/llms.txt";
+    const endpoint = isFull
+      ? "https://jolter.dev/llms-full.txt"
+      : "https://jolter.dev/llms.txt";
 
     try {
       const res = await fetch(endpoint);
@@ -797,15 +826,18 @@ server.setRequestHandler(ListPromptsRequestSchema, async () => {
     prompts: [
       {
         name: "setup_jolter_ci",
-        description: "Generates a complete GitHub Actions or GitLab CI workflow for Jolter.",
+        description:
+          "Generates a complete GitHub Actions or GitLab CI workflow for Jolter.",
       },
       {
         name: "explain_jolter_config",
-        description: "Explains how to pin toolchains in jolter.json for team onboarding.",
+        description:
+          "Explains how to pin toolchains in jolter.json for team onboarding.",
       },
       {
         name: "troubleshoot_jolter_issue",
-        description: "Diagnoses path priority, permission, or runtime resolution issues.",
+        description:
+          "Diagnoses path priority, permission, or runtime resolution issues.",
       },
     ],
   };

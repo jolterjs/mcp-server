@@ -86,14 +86,14 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 
 ## Available Tools
 
-| Tool | Parameters | Description |
-| :--- | :--- | :--- |
-| `search_docs` | `query` *(string)* | Search Jolter docs by keyword or topic. |
-| `get_doc` | `slug` *(string)* | Retrieve full Markdown content of a doc page. |
-| `list_all_pages` | — | List all documentation pages grouped by section. |
-| `get_jolter_info` | — | General info: runtimes, tools, config schema. |
-| `explain_config` | `configJson` *(string)* | Validate and explain a `jolter.json` file. |
-| `fetch_llms_txt` | `fullBundle` *(boolean)* | Fetch `/llms.txt` or `/llms-full.txt`. |
+| Tool              | Parameters               | Description                                      |
+| :---------------- | :----------------------- | :----------------------------------------------- |
+| `search_docs`     | `query` _(string)_       | Search Jolter docs by keyword or topic.          |
+| `get_doc`         | `slug` _(string)_        | Retrieve full Markdown content of a doc page.    |
+| `list_all_pages`  | —                        | List all documentation pages grouped by section. |
+| `get_jolter_info` | —                        | General info: runtimes, tools, config schema.    |
+| `explain_config`  | `configJson` _(string)_  | Validate and explain a `jolter.json` file.       |
+| `fetch_llms_txt`  | `fullBundle` _(boolean)_ | Fetch `/llms.txt` or `/llms-full.txt`.           |
 
 ## Available Resources
 
@@ -102,11 +102,11 @@ All 41 documentation pages are exposed as `docs://` resources with
 
 ## Available Prompts
 
-| Prompt | Description |
-| :--- | :--- |
-| `setup_jolter_ci` | Generate a GitHub Actions or GitLab CI workflow. |
-| `explain_jolter_config` | Explain `jolter.json` for team onboarding. |
-| `troubleshoot_jolter_issue` | Diagnose PATH, permission, or runtime issues. |
+| Prompt                      | Description                                      |
+| :-------------------------- | :----------------------------------------------- |
+| `setup_jolter_ci`           | Generate a GitHub Actions or GitLab CI workflow. |
+| `explain_jolter_config`     | Explain `jolter.json` for team onboarding.       |
+| `troubleshoot_jolter_issue` | Diagnose PATH, permission, or runtime issues.    |
 
 ## Development
 
